@@ -1,0 +1,935 @@
+======================================================================
+  LA MAISON — Restaurant Website Source Code
+  Tech Stack: React 18 + TypeScript + Tailwind CSS + Framer Motion
+======================================================================
+
+----------------------------------------------------------------------
+  FILE: src/index.css
+  (CSS — Design System & Theme)
+----------------------------------------------------------------------
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 10% 8%;
+    --foreground: 40 20% 90%;
+
+    --card: 30 8% 12%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 30 8% 12%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 40 70% 50%;
+    --primary-foreground: 30 10% 8%;
+
+    --secondary: 30 8% 18%;
+    --secondary-foreground: 40 20% 90%;
+
+    --muted: 30 6% 20%;
+    --muted-foreground: 30 10% 55%;
+
+    --accent: 0 50% 35%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 30 8% 20%;
+    --input: 30 8% 20%;
+    --ring: 40 70% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 30 8% 10%;
+    --sidebar-foreground: 40 20% 90%;
+    --sidebar-primary: 40 70% 50%;
+    --sidebar-primary-foreground: 30 10% 8%;
+    --sidebar-accent: 30 8% 15%;
+    --sidebar-accent-foreground: 40 20% 90%;
+    --sidebar-border: 30 8% 18%;
+    --sidebar-ring: 40 70% 50%;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+
+    --gold-gradient: linear-gradient(135deg, hsl(40 70% 50%), hsl(35 80% 60%), hsl(40 70% 50%));
+    --overlay-dark: linear-gradient(to bottom, hsla(30, 10%, 4%, 0.7), hsla(30, 10%, 4%, 0.4));
+    --overlay-hero: linear-gradient(to bottom, hsla(30, 10%, 4%, 0.6) 0%, hsla(30, 10%, 4%, 0.3) 50%, hsla(30, 10%, 4%, 0.8) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer utilities {
+  .text-gold-gradient {
+    background: var(--gold-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gold-gradient {
+    background: var(--gold-gradient);
+  }
+
+  .overlay-hero {
+    background: var(--overlay-hero);
+  }
+
+  .overlay-dark {
+    background: var(--overlay-dark);
+  }
+}
+
+
+----------------------------------------------------------------------
+  FILE: tailwind.config.ts
+  (Tailwind Configuration)
+----------------------------------------------------------------------
+import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: ["class"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      fontFamily: {
+        heading: ['Playfair Display', 'serif'],
+        body: ['Lato', 'sans-serif'],
+      },
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        sidebar: {
+          DEFAULT: "hsl(var(--sidebar-background))",
+          foreground: "hsl(var(--sidebar-foreground))",
+          primary: "hsl(var(--sidebar-primary))",
+          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
+          accent: "hsl(var(--sidebar-accent))",
+          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
+          border: "hsl(var(--sidebar-border))",
+          ring: "hsl(var(--sidebar-ring))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
+        },
+        "accordion-up": {
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in-up": {
+          from: { opacity: "0", transform: "translateY(30px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in-up": "fade-in-up 0.8s ease-out forwards",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+} satisfies Config;
+
+
+----------------------------------------------------------------------
+  FILE: src/App.tsx
+  (App Entry Point)
+----------------------------------------------------------------------
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Index from "./pages/Index.tsx";
+import NotFound from "./pages/NotFound.tsx";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;
+
+
+----------------------------------------------------------------------
+  FILE: src/pages/Index.tsx
+  (Main Page)
+----------------------------------------------------------------------
+import Navbar from "@/components/Navbar";
+import HeroSection from "@/components/HeroSection";
+import AboutSection from "@/components/AboutSection";
+import MenuSection from "@/components/MenuSection";
+import GallerySection from "@/components/GallerySection";
+import ReservationSection from "@/components/ReservationSection";
+import FooterSection from "@/components/FooterSection";
+
+const Index = () => {
+  return (
+    <div className="min-h-screen bg-background">
+      <Navbar />
+      <HeroSection />
+      <AboutSection />
+      <MenuSection />
+      <GallerySection />
+      <ReservationSection />
+      <FooterSection />
+    </div>
+  );
+};
+
+export default Index;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/Navbar.tsx
+  (Navbar Component)
+----------------------------------------------------------------------
+import { useState, useEffect } from "react";
+import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const navLinks = [
+  { label: "Home", href: "#home" },
+  { label: "About", href: "#about" },
+  { label: "Menu", href: "#menu" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Reservations", href: "#reservations" },
+];
+
+const Navbar = () => {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  return (
+    <motion.nav
+      animate={{ backgroundColor: scrolled ? "hsl(30 10% 8% / 1)" : "hsl(30 10% 8% / 0)" }}
+      transition={{ duration: 0.3 }}
+      className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md transition-all duration-300 ${scrolled ? "border-b border-border shadow-lg shadow-background/50" : "border-b border-transparent"}`}
+    >
+      <div className="container mx-auto flex items-center justify-between py-4 px-6">
+        <a href="#home" className="font-heading text-2xl font-bold text-primary tracking-wide">
+          La Maison
+        </a>
+
+        {/* Desktop */}
+        <ul className="hidden md:flex gap-8">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="font-body text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors duration-300"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile toggle */}
+        <button className="md:hidden text-foreground" onClick={() => setOpen(!open)}>
+          {open ? <X size={24} /> : <Menu size={24} />}
+        </button>
+      </div>
+
+      {/* Mobile menu */}
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            className="md:hidden bg-background border-b border-border"
+          >
+            <ul className="flex flex-col items-center gap-6 py-8">
+              {navLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    className="font-body text-sm uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.nav>
+  );
+};
+
+export default Navbar;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/HeroSection.tsx
+  (Hero Section)
+----------------------------------------------------------------------
+import { motion } from "framer-motion";
+import heroImg from "@/assets/hero-restaurant.jpg";
+
+const HeroSection = () => {
+  return (
+    <section id="home" className="relative h-screen flex items-center justify-center overflow-hidden">
+      <img
+        src={heroImg}
+        alt="Elegant dining room with candlelit tables"
+        className="absolute inset-0 w-full h-full object-cover"
+        width={1920}
+        height={1080}
+      />
+      <div className="absolute inset-0 overlay-hero" />
+
+      <div className="relative z-10 text-center px-6 max-w-3xl">
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4"
+        >
+          Fine Dining Experience
+        </motion.p>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="font-heading text-5xl md:text-7xl font-bold text-foreground mb-6 leading-tight"
+        >
+          La Maison
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="font-body text-lg text-muted-foreground mb-10 max-w-xl mx-auto"
+        >
+          Where culinary artistry meets timeless elegance. Every dish tells a story, every evening becomes a memory.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex gap-4 justify-center flex-wrap"
+        >
+          <a
+            href="#reservations"
+            className="bg-gold-gradient text-primary-foreground font-body font-bold uppercase text-sm tracking-widest px-8 py-4 rounded-sm hover:opacity-90 transition-opacity"
+          >
+            Reserve a Table
+          </a>
+          <a
+            href="#menu"
+            className="border border-primary text-primary font-body font-bold uppercase text-sm tracking-widest px-8 py-4 rounded-sm hover:bg-primary hover:text-primary-foreground transition-colors"
+          >
+            View Menu
+          </a>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/AboutSection.tsx
+  (About Section)
+----------------------------------------------------------------------
+import { motion } from "framer-motion";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
+
+const AboutSection = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section id="about" className="py-24 bg-secondary">
+      <div className="container mx-auto px-6" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="max-w-3xl mx-auto text-center"
+        >
+          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">Our Story</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-8">
+            A Legacy of Flavor
+          </h2>
+          <div className="w-16 h-px bg-primary mx-auto mb-8" />
+          <p className="font-body text-muted-foreground leading-relaxed text-lg mb-6">
+            Founded in 2005, La Maison has been a beacon of culinary excellence in the heart of the city. 
+            Our chef, trained in the finest kitchens of Paris and Tokyo, brings together classical French 
+            technique with modern innovation.
+          </p>
+          <p className="font-body text-muted-foreground leading-relaxed text-lg">
+            Every ingredient is sourced from local farms and artisan producers. Every plate is a canvas. 
+            Every meal is an experience crafted with passion and precision.
+          </p>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.3 }}
+          className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16 max-w-4xl mx-auto"
+        >
+          {[
+            { number: "20+", label: "Years of Excellence" },
+            { number: "150+", label: "Curated Recipes" },
+            { number: "50k+", label: "Happy Guests" },
+          ].map((stat) => (
+            <div key={stat.label} className="text-center">
+              <p className="font-heading text-4xl font-bold text-primary mb-2">{stat.number}</p>
+              <p className="font-body text-sm uppercase tracking-widest text-muted-foreground">{stat.label}</p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default AboutSection;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/MenuSection.tsx
+  (Menu Section)
+----------------------------------------------------------------------
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import dish1 from "@/assets/dish-1.jpg";
+import dish2 from "@/assets/dish-2.jpg";
+import dish3 from "@/assets/dish-3.jpg";
+
+const categories = ["Starters", "Mains", "Desserts"] as const;
+
+type Category = typeof categories[number];
+
+const menuItems: Record<Category, { name: string; description: string; price: string; image?: string }[]> = {
+  Starters: [
+    { name: "Seared Scallops", description: "Pan-seared with citrus beurre blanc, micro herbs", price: "$24", image: dish1 },
+    { name: "Truffle Arancini", description: "Black truffle, parmesan, wild mushroom ragout", price: "$18" },
+    { name: "Tuna Tartare", description: "Yellowfin tuna, avocado mousse, sesame crisp", price: "$22" },
+    { name: "French Onion Soup", description: "Caramelized onion, gruyère crouton, thyme", price: "$16" },
+  ],
+  Mains: [
+    { name: "Pan-Roasted Salmon", description: "Asparagus, lemon butter, fingerling potatoes", price: "$38", image: dish2 },
+    { name: "Wagyu Beef Tenderloin", description: "Truffle jus, roasted bone marrow, seasonal greens", price: "$62" },
+    { name: "Duck Confit", description: "Cherry gastrique, sweet potato purée, crispy skin", price: "$42" },
+    { name: "Wild Mushroom Risotto", description: "Porcini, chanterelle, aged parmesan, truffle oil", price: "$34" },
+  ],
+  Desserts: [
+    { name: "Chocolate Fondant", description: "Molten center, gold leaf, vanilla bean ice cream", price: "$18", image: dish3 },
+    { name: "Crème Brûlée", description: "Madagascar vanilla, caramelized sugar, fresh berries", price: "$16" },
+    { name: "Tarte Tatin", description: "Caramelized apple, puff pastry, calvados cream", price: "$17" },
+    { name: "Cheese Selection", description: "Artisan cheeses, fig compote, honeycomb, crackers", price: "$22" },
+  ],
+};
+
+const MenuSection = () => {
+  const [active, setActive] = useState<Category>("Starters");
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section id="menu" className="py-24 bg-background">
+      <div className="container mx-auto px-6" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-12"
+        >
+          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">Curated Selection</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">Our Menu</h2>
+          <div className="w-16 h-px bg-primary mx-auto" />
+        </motion.div>
+
+        {/* Category tabs */}
+        <div className="flex justify-center gap-2 mb-12">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              onClick={() => setActive(cat)}
+              className={`font-body text-sm uppercase tracking-widest px-6 py-3 rounded-sm transition-all duration-300 ${
+                active === cat
+                  ? "bg-primary text-primary-foreground"
+                  : "text-muted-foreground hover:text-foreground"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Items */}
+        <motion.div
+          key={active}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-3xl mx-auto space-y-0"
+        >
+          {menuItems[active].map((item, i) => (
+            <div
+              key={item.name}
+              className="flex items-start gap-6 py-6 border-b border-border last:border-0"
+            >
+              {item.image && (
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  loading="lazy"
+                  width={80}
+                  height={80}
+                  className="w-20 h-20 rounded-sm object-cover flex-shrink-0"
+                />
+              )}
+              <div className="flex-1 min-w-0">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="font-heading text-xl text-foreground">{item.name}</h3>
+                  <span className="font-heading text-lg text-primary flex-shrink-0">{item.price}</span>
+                </div>
+                <p className="font-body text-sm text-muted-foreground mt-1">{item.description}</p>
+              </div>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default MenuSection;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/GallerySection.tsx
+  (Gallery Section)
+----------------------------------------------------------------------
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import gallery1 from "@/assets/gallery-1.jpg";
+import gallery2 from "@/assets/gallery-2.jpg";
+import gallery3 from "@/assets/gallery-3.jpg";
+import dish1 from "@/assets/dish-1.jpg";
+import dish2 from "@/assets/dish-2.jpg";
+import dish3 from "@/assets/dish-3.jpg";
+
+const images = [
+  { src: gallery1, alt: "Cozy dining booth", w: 800, h: 600 },
+  { src: dish1, alt: "Gourmet plated dish", w: 800, h: 800 },
+  { src: gallery2, alt: "Chef preparing food", w: 800, h: 600 },
+  { src: dish2, alt: "Pan-roasted salmon", w: 800, h: 800 },
+  { src: gallery3, alt: "Elegant bar area", w: 800, h: 600 },
+  { src: dish3, alt: "Chocolate dessert", w: 800, h: 800 },
+];
+
+const GallerySection = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  return (
+    <section id="gallery" className="py-24 bg-secondary">
+      <div className="container mx-auto px-6" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-12"
+        >
+          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">Visual Journey</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">Gallery</h2>
+          <div className="w-16 h-px bg-primary mx-auto" />
+        </motion.div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {images.map((img, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={inView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              className="overflow-hidden rounded-sm group"
+            >
+              <img
+                src={img.src}
+                alt={img.alt}
+                loading="lazy"
+                width={img.w}
+                height={img.h}
+                className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110"
+              />
+            </motion.div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default GallerySection;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/ReservationSection.tsx
+  (Reservation Section)
+----------------------------------------------------------------------
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
+import { CalendarIcon, Clock, Users } from "lucide-react";
+import { format } from "date-fns";
+import { cn } from "@/lib/utils";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { toast } from "sonner";
+
+const ReservationSection = () => {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: true, margin: "-100px" });
+
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [date, setDate] = useState<Date>();
+  const [time, setTime] = useState("");
+  const [guests, setGuests] = useState("");
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    toast.success("Reservation request submitted! We'll confirm shortly.");
+    setName("");
+    setEmail("");
+    setDate(undefined);
+    setTime("");
+    setGuests("");
+  };
+
+  return (
+    <section id="reservations" className="py-24 bg-background">
+      <div className="container mx-auto px-6" ref={ref}>
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-12"
+        >
+          <p className="font-body text-sm uppercase tracking-[0.3em] text-primary mb-4">Book Your Table</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">Reservations</h2>
+          <div className="w-16 h-px bg-primary mx-auto" />
+        </motion.div>
+
+        <motion.form
+          initial={{ opacity: 0, y: 40 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          onSubmit={handleSubmit}
+          className="max-w-2xl mx-auto bg-card border border-border rounded-sm p-8 md:p-12 space-y-6"
+        >
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label className="font-body text-xs uppercase tracking-widest text-muted-foreground mb-2 block">
+                Full Name
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+                className="w-full bg-secondary border border-border rounded-sm px-4 py-3 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition"
+                placeholder="John Doe"
+              />
+            </div>
+            <div>
+              <label className="font-body text-xs uppercase tracking-widest text-muted-foreground mb-2 block">
+                Email
+              </label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                className="w-full bg-secondary border border-border rounded-sm px-4 py-3 font-body text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary transition"
+                placeholder="john@example.com"
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* Date */}
+            <div>
+              <label className="font-body text-xs uppercase tracking-widest text-muted-foreground mb-2 block">
+                Date
+              </label>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <button
+                    type="button"
+                    className={cn(
+                      "w-full flex items-center gap-2 bg-secondary border border-border rounded-sm px-4 py-3 font-body text-sm text-left transition focus:outline-none focus:ring-1 focus:ring-primary",
+                      !date && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon size={16} />
+                    {date ? format(date, "PPP") : "Pick a date"}
+                  </button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={date}
+                    onSelect={setDate}
+                    disabled={(d) => d < new Date()}
+                    initialFocus
+                    className="p-3 pointer-events-auto"
+                  />
+                </PopoverContent>
+              </Popover>
+            </div>
+
+            {/* Time */}
+            <div>
+              <label className="font-body text-xs uppercase tracking-widest text-muted-foreground mb-2 block">
+                Time
+              </label>
+              <div className="relative">
+                <Clock size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <select
+                  value={time}
+                  onChange={(e) => setTime(e.target.value)}
+                  required
+                  className="w-full bg-secondary border border-border rounded-sm pl-10 pr-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary transition appearance-none"
+                >
+                  <option value="">Select</option>
+                  {["18:00", "18:30", "19:00", "19:30", "20:00", "20:30", "21:00", "21:30"].map((t) => (
+                    <option key={t} value={t}>{t}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+
+            {/* Guests */}
+            <div>
+              <label className="font-body text-xs uppercase tracking-widest text-muted-foreground mb-2 block">
+                Guests
+              </label>
+              <div className="relative">
+                <Users size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                <select
+                  value={guests}
+                  onChange={(e) => setGuests(e.target.value)}
+                  required
+                  className="w-full bg-secondary border border-border rounded-sm pl-10 pr-4 py-3 font-body text-sm text-foreground focus:outline-none focus:ring-1 focus:ring-primary transition appearance-none"
+                >
+                  <option value="">Select</option>
+                  {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                    <option key={n} value={n}>{n} {n === 1 ? "Guest" : "Guests"}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="w-full bg-gold-gradient text-primary-foreground font-body font-bold uppercase text-sm tracking-widest py-4 rounded-sm hover:opacity-90 transition-opacity"
+          >
+            Request Reservation
+          </button>
+        </motion.form>
+      </div>
+    </section>
+  );
+};
+
+export default ReservationSection;
+
+
+----------------------------------------------------------------------
+  FILE: src/components/FooterSection.tsx
+  (Footer Section)
+----------------------------------------------------------------------
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
+
+const FooterSection = () => {
+  return (
+    <footer className="py-16 bg-card border-t border-border">
+      <div className="container mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+          {/* Brand */}
+          <div>
+            <h3 className="font-heading text-2xl font-bold text-primary mb-4">La Maison</h3>
+            <p className="font-body text-muted-foreground text-sm leading-relaxed">
+              An unforgettable culinary journey awaits. Experience the art of fine dining in an atmosphere of timeless elegance.
+            </p>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-body text-xs uppercase tracking-widest text-primary mb-4">Contact</h4>
+            <ul className="space-y-3 font-body text-sm text-muted-foreground">
+              <li className="flex items-center gap-3"><MapPin size={16} className="text-primary flex-shrink-0" /> 42 Rue de la Gastronomie, Paris</li>
+              <li className="flex items-center gap-3"><Phone size={16} className="text-primary flex-shrink-0" /> +33 1 23 45 67 89</li>
+              <li className="flex items-center gap-3"><Mail size={16} className="text-primary flex-shrink-0" /> reservations@lamaison.com</li>
+            </ul>
+          </div>
+
+          {/* Hours */}
+          <div>
+            <h4 className="font-body text-xs uppercase tracking-widest text-primary mb-4">Hours</h4>
+            <ul className="space-y-3 font-body text-sm text-muted-foreground">
+              <li className="flex items-center gap-3"><Clock size={16} className="text-primary flex-shrink-0" /> Mon–Fri: 18:00 – 23:00</li>
+              <li className="flex items-center gap-3"><Clock size={16} className="text-primary flex-shrink-0" /> Sat–Sun: 12:00 – 23:00</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="border-t border-border pt-8 text-center">
+          <p className="font-body text-xs text-muted-foreground tracking-wider">
+            © 2025 La Maison. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default FooterSection;
+
+
+----------------------------------------------------------------------
+  FILE: index.html
+  (HTML Entry)
+----------------------------------------------------------------------
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>Lovable App</title>
+    <meta name="description" content="Lovable Generated Project" />
+    <meta name="author" content="Lovable" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    <meta property="og:title" content="Lovable App" />
+    <meta property="og:description" content="Lovable Generated Project" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+
+----------------------------------------------------------------------
+  FILE: src/main.tsx
+  (React Entry)
+----------------------------------------------------------------------
+import { createRoot } from "react-dom/client";
+import App from "./App.tsx";
+import "./index.css";
+
+createRoot(document.getElementById("root")!).render(<App />);
+
